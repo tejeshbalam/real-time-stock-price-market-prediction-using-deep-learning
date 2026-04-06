@@ -1,0 +1,10 @@
+tensorflow
+pandas
+numpy
+yfinance
+scikit-learn
+requests
+textblob
+nltk
+flask
+matplotlib

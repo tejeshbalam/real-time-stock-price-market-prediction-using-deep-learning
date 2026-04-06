@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Trading Dashboard | Hybrid CNN-LSTM</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="sidebar">
+        <div class="sidebar-header">TradeAI Pro</div>
+        <nav class="sidebar-nav">
+          <a href="#" class="active">Market Analysis</a>
+          <a href="#">My Portfolio</a>
+          <a href="#">Automated Trading</a>
+          <a href="#">Risk Management</a>
+          <a href="#">System Logs</a>
+        </nav>
+        <!-- <div class="sidebar-footer">Account Balance: $10,000.00</div> -->
+      </div>
+
+      <main class="main-content">
+        <header class="header">
+          <h1>Market Analysis</h1>
+          <div class="search-box">
+            <input
+              type="text"
+              id="tickerInput"
+              placeholder="Enter Ticker (e.g. TSLA, NVDA)"
+            />
+            <button class="button" id="predictBtn">Predict Trend</button>
+          </div>
+        </header>
+
+        <div class="grid-container">
+          <div class="card">
+            <h2 class="card-title" id="displayTicker">
+              Global Asset Predictor
+            </h2>
+            <p class="card-subtitle">
+              Hybrid CNN-LSTM + Real-time Sentiment Fusion.
+            </p>
+
+            <div class="loader" id="loader"></div>
+
+            <!-- <div class="result-area" id="result-area">
+              <div class="result-item">
+                <span>Current Market Price:</span>
+                <span id="current-price">--</span>
+              </div>
+              <div class="result-item">
+                <span>AI Predicted Price:</span>
+                <span id="predicted-price">--</span>
+              </div>
+              <div class="result-item">
+                <span>Sentiment Score (NLP):</span>
+                <span id="sentiment-val">--</span>
+              </div>
+              <div class="result-item">
+                <span>AI Confidence Level:</span>
+                <span id="accuracy-val">--</span>
+              </div>
+              <div class="result-item signal-row">
+                <span>Trading Signal:</span>
+                <span id="decision">--</span>
+              </div>
+            </div> -->
+            <div class="result-area" id="result-area">
+              <div class="result-item">
+                <span>Current Market Price:</span>
+                <span id="current-price">--</span>
+              </div>
+              <div class="result-item">
+                <span>AI Predicted Price:</span>
+                <span id="predicted-price">--</span>
+              </div>
+
+              <div class="result-item">
+                <span>LSTM-CNN Base Value:</span>
+                <span id="base-score-val" style="color: #6b7280">--</span>
+              </div>
+
+              <div class="result-item">
+                <span>Sentiment Score (NLP):</span>
+                <span id="sentiment-val">--</span>
+              </div>
+
+              <div
+                class="result-item"
+                style="border-top: 1px dashed #ccc; padding-top: 8px"
+              >
+                <span>Final Combined Score:</span>
+                <span
+                  id="final-score-val"
+                  style="color: #3b82f6; font-weight: bold"
+                  >--</span
+                >
+              </div>
+
+              <div class="result-item">
+                <span>AI Confidence Level:</span>
+                <span id="accuracy-val">--</span>
+              </div>
+              <div class="result-item signal-row">
+                <span>Trading Signal:</span>
+                <span id="decision">--</span>
+              </div>
+            </div>
+            <canvas id="predictionChart" width="400" height="200"></canvas>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Market Overview</h2>
+            <!-- <p class="card-subtitle">
+              Live benchmark indicators (Refreshing every 60s).
+            </p> -->
+            <div id="watchlist-container">
+              <p class="loading-msg">Connecting to live market stream...</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
